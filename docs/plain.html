@@ -3,18 +3,48 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Job Feed</title>
+<title>Job</title>
 <style>
   html, body { height: 100%; margin: 0; }
   body {
     display: grid;
     place-items: center;
+    padding: 24px;
     background: #ffffff;
     color: #0f172a;
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 1.1rem;
+    text-align: center;
   }
+  .wrap { max-width: 34rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; letter-spacing: -.01em; }
+  p { margin: 0 0 6px; color: #334155; font-size: 1rem; line-height: 1.5; }
+  .muted { color: #94a3b8; font-size: .85rem; margin-top: 14px; }
 </style>
 </head>
-<body>Job Feed</body>
+<body>
+  <div class="wrap" id="out">Loading…</div>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const fmt = d => { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch { return d; } };
+const id = new URLSearchParams(location.search).get("id");
+const out = document.getElementById("out");
+
+(async () => {
+  if (!id) { out.textContent = "Job Feed"; return; }
+  try {
+    const jobs = await (await fetch("jobs.json", { cache: "no-store" })).json();
+    const j = jobs.find(x => x.id === id);
+    if (!j) { out.textContent = "Job not found."; return; }
+    document.title = j.title + " — " + j.company;
+    out.innerHTML = `
+      <h1>${esc(j.title)}</h1>
+      <p>${esc(j.company)}</p>
+      <p>${esc(j.city)} · ${esc(j.experience)}</p>
+      <p class="muted">Posted ${esc(fmt(j.posted_on))} · ID ${esc(j.id)}</p>`;
+  } catch {
+    out.textContent = "Could not load job.";
+  }
+})();
+</script>
+</body>
 </html>

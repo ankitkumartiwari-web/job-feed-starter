@@ -220,7 +220,7 @@ function paint(rows, city, q) {
     return;
   }
   $list.innerHTML = rows.map((j, i) => `
-    <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener" style="animation-delay:${Math.min(i*22,240)}ms">
+    <a class="card" href="plain.html?id=${encodeURIComponent(j.id)}" style="animation-delay:${Math.min(i*22,240)}ms">
       <div class="avatar" style="background:${avatarColor(j.company)}">${esc(initials(j.company))}</div>
       <div class="body">
         <h2>${esc(j.title)}</h2>
