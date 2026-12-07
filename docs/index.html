@@ -25,191 +25,93 @@
   body {
     margin: 0;
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-
-  /* Hero */
   .hero {
     position: relative;
-    padding: calc(28px + env(safe-area-inset-top)) 20px 30px;
-    color: #fff;
+    padding: calc(28px + env(safe-area-inset-top)) 20px 30px; color: #fff;
     background:
       radial-gradient(120% 120% at 0% 0%, #7c3aed 0%, transparent 55%),
       radial-gradient(120% 120% at 100% 0%, #4f46e5 0%, transparent 50%),
       linear-gradient(160deg, var(--brand-1), var(--brand-2));
     overflow: hidden;
   }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: auto -40px -60px auto;
-    width: 220px; height: 220px;
-    background: radial-gradient(circle at center, rgba(255,255,255,.28), transparent 68%);
-    filter: blur(6px);
-    pointer-events: none;
-  }
-  .brand {
-    display: inline-flex; align-items: center; gap: 9px;
-    font-weight: 700; letter-spacing: .2px; font-size: .95rem;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.25);
-    padding: 7px 12px 7px 9px; border-radius: 999px;
-    backdrop-filter: blur(6px);
-  }
-  .brand .mark {
-    width: 24px; height: 24px; border-radius: 8px;
-    background: rgba(255,255,255,.9);
-    display: grid; place-items: center;
-  }
+  .hero::after { content:""; position:absolute; inset:auto -40px -60px auto; width:220px; height:220px; background: radial-gradient(circle at center, rgba(255,255,255,.28), transparent 68%); filter: blur(6px); pointer-events:none; }
+  .brand { display:inline-flex; align-items:center; gap:9px; font-weight:700; letter-spacing:.2px; font-size:.95rem; background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:7px 12px 7px 9px; border-radius:999px; backdrop-filter: blur(6px); }
+  .brand .mark { width:24px; height:24px; border-radius:8px; background: rgba(255,255,255,.9); display:grid; place-items:center; }
   .brand .mark svg { color: var(--brand-1); }
-  .hero h1 {
-    margin: 16px 0 6px;
-    font-size: clamp(1.55rem, 6.2vw, 2rem);
-    line-height: 1.12; letter-spacing: -.02em;
-    max-width: 18ch;
-  }
-  .hero p {
-    margin: 0 0 16px; color: rgba(255,255,255,.82);
-    font-size: .92rem; line-height: 1.45; max-width: 34ch;
-  }
-  .stat {
-    display: inline-flex; align-items: baseline; gap: 7px;
-    font-size: .85rem; color: rgba(255,255,255,.9);
-  }
-  .stat b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+  .hero h1 { margin:16px 0 6px; font-size: clamp(1.55rem, 6.2vw, 2rem); line-height:1.12; letter-spacing:-.02em; max-width:18ch; }
+  .hero p { margin:0 0 16px; color: rgba(255,255,255,.82); font-size:.92rem; line-height:1.45; max-width:34ch; }
+  .statrow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .stat { display:inline-flex; align-items:baseline; gap:7px; font-size:.85rem; color: rgba(255,255,255,.9); }
+  .stat b { font-size:1.25rem; font-weight:800; letter-spacing:-.02em; }
+  .src { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:600; padding:5px 10px; border-radius:999px; background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22); color:#fff; }
+  .src .dot { width:7px; height:7px; border-radius:50%; background:#a3a3a3; }
+  .src.live .dot { background:#34d399; box-shadow:0 0 0 3px rgba(52,211,153,.25); }
 
-  /* Sticky filter bar */
-  .sticky {
-    position: sticky; top: 0; z-index: 20;
-    margin-top: -18px;
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0) * 0);
-    background: linear-gradient(to bottom, rgba(245,247,251,.96), rgba(245,247,251,.9));
-    backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid transparent;
-  }
+  .sticky { position:sticky; top:0; z-index:20; margin-top:-18px; padding:12px 14px; background: linear-gradient(to bottom, rgba(245,247,251,.96), rgba(245,247,251,.9)); backdrop-filter: saturate(180%) blur(12px); border-bottom:1px solid transparent; }
   .sticky.scrolled { border-bottom-color: var(--line); }
-  .controls { display: grid; gap: 10px; max-width: 680px; margin: 0 auto; }
-  .search {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm);
-    transition: border-color .15s, box-shadow .15s;
-  }
-  .search:focus-within { border-color: #c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
-  .search svg { color: var(--muted); flex: 0 0 auto; }
-  .search input {
-    border: 0; outline: 0; background: transparent; width: 100%;
-    font-size: 1rem; color: var(--ink);
-  }
-  .search input::placeholder { color: #94a3b8; }
-  .field { position: relative; }
-  .field select {
-    width: 100%; font-size: 1rem; color: var(--ink);
-    padding: 12px 40px 12px 40px; border: 1px solid var(--line);
-    border-radius: 14px; background: var(--card); box-shadow: var(--shadow-sm);
-    appearance: none; transition: border-color .15s, box-shadow .15s;
-  }
-  .field select:focus { outline: 0; border-color: #c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
-  .field .pin, .field .caret {
-    position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none;
-  }
-  .field .pin { left: 13px; }
-  .field .caret { right: 13px; }
+  .controls { display:grid; gap:10px; max-width:680px; margin:0 auto; }
+  .search { display:flex; align-items:center; gap:10px; background: var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow: var(--shadow-sm); transition: border-color .15s, box-shadow .15s; }
+  .search:focus-within { border-color:#c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
+  .search svg { color: var(--muted); flex:0 0 auto; }
+  .search input { border:0; outline:0; background:transparent; width:100%; font-size:1rem; color: var(--ink); }
+  .search input::placeholder { color:#94a3b8; }
+  .field { position:relative; }
+  .field select { width:100%; font-size:1rem; color: var(--ink); padding:12px 40px; border:1px solid var(--line); border-radius:14px; background: var(--card); box-shadow: var(--shadow-sm); appearance:none; transition: border-color .15s, box-shadow .15s; }
+  .field select:focus { outline:0; border-color:#c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
+  .field .pin, .field .caret { position:absolute; top:50%; transform: translateY(-50%); color: var(--muted); pointer-events:none; }
+  .field .pin { left:13px; } .field .caret { right:13px; }
 
-  /* Main + list */
-  main { max-width: 680px; margin: 0 auto; padding: 6px 14px 34px; }
-  .meta {
-    display: flex; align-items: center; justify-content: space-between;
-    color: var(--muted); font-size: .82rem; padding: 10px 4px 12px;
-  }
-  .meta .pill {
-    background: #eef2ff; color: #4338ca; font-weight: 600;
-    padding: 3px 10px; border-radius: 999px; font-size: .74rem;
-  }
-  .list { display: grid; gap: 12px; }
+  main { max-width:680px; margin:0 auto; padding:6px 14px 34px; }
+  .meta { display:flex; align-items:center; justify-content:space-between; color: var(--muted); font-size:.82rem; padding:10px 4px 12px; }
+  .meta .pill { background:#eef2ff; color:#4338ca; font-weight:600; padding:3px 10px; border-radius:999px; font-size:.74rem; }
+  .list { display:grid; gap:12px; }
 
-  .card {
-    display: flex; gap: 13px; align-items: flex-start;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 15px; text-decoration: none; color: inherit;
-    box-shadow: var(--shadow-sm);
-    transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease;
-    animation: rise .28s ease both;
-  }
-  .card:hover { border-color: #d7ddf0; box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .card { display:flex; gap:13px; align-items:flex-start; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:15px; text-decoration:none; color:inherit; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease; animation: rise .28s ease both; }
+  .card:hover { border-color:#d7ddf0; box-shadow: var(--shadow-md); transform: translateY(-1px); }
   .card:active { transform: scale(.994); }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
 
-  .avatar {
-    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px;
-    display: grid; place-items: center; color: #fff;
-    font-weight: 800; font-size: 1.05rem; letter-spacing: .5px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
-  }
-  .body { flex: 1 1 auto; min-width: 0; }
-  .card h2 {
-    margin: 0 0 3px; font-size: 1.02rem; font-weight: 700;
-    letter-spacing: -.01em; line-height: 1.3;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .co { color: var(--muted); font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip {
-    font-size: .72rem; font-weight: 600; padding: 4px 9px; border-radius: 999px;
-    background: #eef2ff; color: #4338ca; white-space: nowrap;
-  }
-  .chip.loc { background: #ecfdf5; color: var(--ok); }
-  .date {
-    flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
-    color: var(--muted); font-size: .72rem; padding-top: 2px;
-  }
-  .date .go {
-    width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center;
-    background: #f1f5f9; color: #64748b; transition: background .15s, color .15s;
-  }
-  .card:hover .date .go { background: #eef2ff; color: #4f46e5; }
+  .avatar { flex:0 0 auto; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:1.05rem; letter-spacing:.5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .body { flex:1 1 auto; min-width:0; }
+  .card h2 { margin:0 0 3px; font-size:1.02rem; font-weight:700; letter-spacing:-.01em; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .co { color: var(--muted); font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { font-size:.72rem; font-weight:600; padding:4px 9px; border-radius:999px; background:#eef2ff; color:#4338ca; white-space:nowrap; }
+  .chip.loc { background:#ecfdf5; color: var(--ok); }
+  .date { flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; color: var(--muted); font-size:.72rem; padding-top:2px; }
+  .date .go { width:26px; height:26px; border-radius:9px; display:grid; place-items:center; background:#f1f5f9; color:#64748b; transition: background .15s, color .15s; }
+  .card:hover .date .go { background:#eef2ff; color:#4f46e5; }
 
-  .empty {
-    text-align: center; padding: 46px 16px; color: var(--muted);
-    background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius);
-  }
-  .empty .icon { color: #c7d2fe; margin-bottom: 10px; }
+  .empty { text-align:center; padding:46px 16px; color: var(--muted); background: var(--card); border:1px dashed var(--line); border-radius: var(--radius); }
+  .empty .icon { color:#c7d2fe; margin-bottom:10px; }
   .empty b { color: var(--ink); }
 
-  .skeleton { display: flex; gap: 13px; padding: 15px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
-  .sk { background: linear-gradient(100deg, #eef2f7 30%, #e3e9f3 50%, #eef2f7 70%); background-size: 220% 100%; animation: shimmer 1.2s infinite; border-radius: 8px; }
-  @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
-  .sk.av { width: 46px; height: 46px; border-radius: 13px; flex: 0 0 auto; }
-  .sk.l1 { height: 12px; width: 62%; margin-bottom: 9px; }
-  .sk.l2 { height: 10px; width: 40%; margin-bottom: 11px; }
-  .sk.l3 { height: 16px; width: 78%; border-radius: 999px; }
+  .skeleton { display:flex; gap:13px; padding:15px; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); }
+  .sk { background: linear-gradient(100deg, #eef2f7 30%, #e3e9f3 50%, #eef2f7 70%); background-size:220% 100%; animation: shimmer 1.2s infinite; border-radius:8px; }
+  @keyframes shimmer { from { background-position: 120% 0; } to { background-position:-120% 0; } }
+  .sk.av { width:46px; height:46px; border-radius:13px; flex:0 0 auto; }
+  .sk.l1 { height:12px; width:62%; margin-bottom:9px; } .sk.l2 { height:10px; width:40%; margin-bottom:11px; } .sk.l3 { height:16px; width:78%; border-radius:999px; }
 
-  footer { text-align: center; color: #94a3b8; font-size: .76rem; padding: 8px 16px calc(28px + env(safe-area-inset-bottom)); }
+  footer { text-align:center; color:#94a3b8; font-size:.76rem; padding:8px 16px calc(28px + env(safe-area-inset-bottom)); }
 
-  @media (min-width: 560px) {
-    .list { gap: 14px; }
-    .card { padding: 17px 18px; }
-    .avatar { width: 50px; height: 50px; font-size: 1.15rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card, .sk { animation: none; }
-  }
+  @media (min-width:560px){ .list{gap:14px;} .card{padding:17px 18px;} .avatar{width:50px;height:50px;font-size:1.15rem;} }
+  @media (prefers-reduced-motion: reduce){ .card, .sk { animation:none; } }
 </style>
 </head>
 <body>
   <header class="hero">
     <div class="brand">
-      <span class="mark">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      </span>
+      <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
       Fresher Feed
     </div>
     <h1>Find your first role.</h1>
     <p>Fresh posts, internships and 0–1 year roles — cleaned and sorted newest first.</p>
-    <div class="stat"><b id="stat">—</b> fresher roles available</div>
+    <div class="statrow">
+      <div class="stat"><b id="stat">—</b> fresher roles available</div>
+      <span class="src" id="src"><span class="dot"></span><span id="srcTxt">connecting…</span></span>
+    </div>
   </header>
 
   <div class="sticky" id="sticky">
@@ -227,10 +129,7 @@
   </div>
 
   <main>
-    <div class="meta">
-      <span id="meta">Loading…</span>
-      <span class="pill" id="pill" hidden></span>
-    </div>
+    <div class="meta"><span id="meta">Loading…</span><span class="pill" id="pill" hidden></span></div>
     <div class="list" id="list">
       <div class="skeleton"><div class="sk av"></div><div style="flex:1"><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></div></div>
       <div class="skeleton"><div class="sk av"></div><div style="flex:1"><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></div></div>
@@ -238,9 +137,12 @@
     </div>
   </main>
 
-  <footer>Built for a hiring task · 325 fictional job posts · data stays in your browser</footer>
+  <footer>Frontend on GitHub Pages · backend on Render · 325 fictional posts</footer>
 
 <script>
+// Backend (Render). Frontend calls this; falls back to bundled data if unreachable.
+const API = "https://job-feed-api-s0a3.onrender.com";
+
 const CITY_ALIASES = { "bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai" };
 const titleCase = s => s.toLowerCase().replace(/\b\w/g, m => m.toUpperCase());
 const normalizeCity = c => { c = (c || "").trim(); return CITY_ALIASES[c.toLowerCase()] || titleCase(c); };
@@ -261,11 +163,12 @@ function dedupe(jobs) {
   return out;
 }
 const fresherFeed = jobs => dedupe(jobs).filter(isFresher).map(j => ({ ...j, city: normalizeCity(j.city) }));
-function search(jobs, city, q) {
-  let r = fresherFeed(jobs);
-  if (city) { const t = normalizeCity(city); r = r.filter(j => j.city === t); }
+const byNewest = (a, b) => (a.posted_on < b.posted_on ? 1 : a.posted_on > b.posted_on ? -1 : 0);
+function localSearch(base, city, q) {
+  let r = base;
+  if (city) { const t = normalizeCity(city); r = r.filter(j => normalizeCity(j.city) === t); }
   if (q) { const n = q.toLowerCase(); r = r.filter(j => j.title.toLowerCase().includes(n)); }
-  return r.sort((a, b) => (a.posted_on < b.posted_on ? 1 : a.posted_on > b.posted_on ? -1 : 0));
+  return r.slice().sort(byNewest);
 }
 
 const $q = document.getElementById("q");
@@ -275,70 +178,116 @@ const $meta = document.getElementById("meta");
 const $pill = document.getElementById("pill");
 const $stat = document.getElementById("stat");
 const $sticky = document.getElementById("sticky");
-let JOBS = [];
+const $src = document.getElementById("src");
+const $srcTxt = document.getElementById("srcTxt");
+
+let BASE = [];        // fresher jobs we can filter locally
+let remote = false;   // true once the Render API answers
+let reqId = 0;
 
 const fmt = d => { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch { return d; } };
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 const initials = s => (s || "?").trim().split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
-function avatarColor(s) {
-  let h = 0; for (const c of (s || "")) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return `linear-gradient(135deg, hsl(${h} 72% 52%), hsl(${(h + 40) % 360} 72% 46%))`;
+function avatarColor(s) { let h = 0; for (const c of (s || "")) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg, hsl(${h} 72% 52%), hsl(${(h+40)%360} 72% 46%))`; }
+
+function setSource() {
+  $src.classList.toggle("live", remote);
+  $srcTxt.textContent = remote ? "Live API" : "Offline copy";
+  $src.title = remote ? "Results from the Render backend (/jobs)" : "Backend unreachable — using bundled data";
 }
 
-function render() {
-  const cityVal = $city.value;
-  const rows = search(JOBS, cityVal, $q.value.trim());
+function refreshCities() {
+  const current = $city.value;
+  [...$city.options].slice(1).forEach(o => o.remove());
+  const cities = [...new Set(BASE.map(j => normalizeCity(j.city)))].sort((a, b) => a.localeCompare(b));
+  for (const c of cities) { const o = document.createElement("option"); o.value = c; o.textContent = c; $city.appendChild(o); }
+  if (current && cities.includes(current)) $city.value = current;
+}
 
-  let label = `${rows.length} fresher ${rows.length === 1 ? "role" : "roles"}`;
-  if (cityVal) label += ` in ${normalizeCity(cityVal)}`;
+function metaFor(n, city, q) {
+  let label = `${n} fresher ${n === 1 ? "role" : "roles"}`;
+  if (city) label += ` in ${normalizeCity(city)}`;
   $meta.textContent = label;
-  if (cityVal) { $pill.hidden = false; $pill.textContent = normalizeCity(cityVal); }
-  else if ($q.value.trim()) { $pill.hidden = false; $pill.textContent = `“${$q.value.trim()}”`; }
-  else { $pill.hidden = true; }
+  if (city) { $pill.hidden = false; $pill.textContent = normalizeCity(city); }
+  else if (q) { $pill.hidden = false; $pill.textContent = `“${q}”`; }
+  else $pill.hidden = true;
+}
 
+function paint(rows, city, q) {
+  metaFor(rows.length, city, q);
   if (!rows.length) {
-    $list.innerHTML = `<div class="empty">
-      <div class="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-      <div>No matches. Try <b>another city</b> or a shorter search.</div>
-    </div>`;
+    $list.innerHTML = `<div class="empty"><div class="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div>No matches. Try <b>another city</b> or a shorter search.</div></div>`;
     return;
   }
-
   $list.innerHTML = rows.map((j, i) => `
-    <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener" style="animation-delay:${Math.min(i * 22, 240)}ms">
+    <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener" style="animation-delay:${Math.min(i*22,240)}ms">
       <div class="avatar" style="background:${avatarColor(j.company)}">${esc(initials(j.company))}</div>
       <div class="body">
         <h2>${esc(j.title)}</h2>
         <div class="co">${esc(j.company)}</div>
-        <div class="chips">
-          <span class="chip loc">${esc(j.city)}</span>
-          <span class="chip">${esc(j.experience)}</span>
-        </div>
+        <div class="chips"><span class="chip loc">${esc(j.city)}</span><span class="chip">${esc(j.experience)}</span></div>
       </div>
-      <div class="date">
-        <span>${fmt(j.posted_on)}</span>
-        <span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-      </div>
+      <div class="date"><span>${fmt(j.posted_on)}</span><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
     </a>`).join("");
 }
 
-function fillCities() {
-  const cities = [...new Set(fresherFeed(JOBS).map(j => j.city))].sort((a, b) => a.localeCompare(b));
-  for (const c of cities) { const o = document.createElement("option"); o.value = c; o.textContent = c; $city.appendChild(o); }
+// Query path: if backend is live, ask it; otherwise filter BUNDLED data locally.
+async function render() {
+  const city = $city.value, q = $q.value.trim();
+  const my = ++reqId;
+  $meta.textContent = "Loading…";
+  let rows;
+  if (remote) {
+    try {
+      const u = new URL(API + "/jobs");
+      if (city) u.searchParams.set("city", city);
+      if (q) u.searchParams.set("q", q);
+      const res = await fetch(u, { cache: "no-store" });
+      if (!res.ok) throw new Error("bad status");
+      rows = await res.json();
+      setSource();
+    } catch {
+      remote = false; setSource();
+      rows = localSearch(BASE, city, q);
+    }
+  } else {
+    rows = localSearch(BASE, city, q);
+  }
+  if (my !== reqId) return; // a newer request superseded this one
+  paint(rows, city, q);
 }
 
-fetch("jobs.json").then(r => r.json()).then(jobs => {
-  JOBS = jobs;
-  $stat.textContent = fresherFeed(jobs).length;
-  fillCities(); render();
-}).catch(() => {
-  $meta.textContent = "Could not load data.";
-  $list.innerHTML = `<div class="empty">Could not load <b>jobs.json</b>.</div>`;
-});
+async function boot() {
+  // Instant paint from bundled data.
+  try {
+    const all = await (await fetch("jobs.json", { cache: "no-store" })).json();
+    BASE = fresherFeed(all);
+    $stat.textContent = BASE.length;
+    refreshCities(); setSource(); render();
+  } catch {
+    $meta.textContent = "Could not load data.";
+    $list.innerHTML = `<div class="empty">Could not load <b>jobs.json</b>.</div>`;
+    return;
+  }
+  // Upgrade to the live backend.
+  try {
+    const res = await fetch(API + "/jobs", { cache: "no-store" });
+    if (!res.ok) throw new Error("bad status");
+    const jobs = await res.json();
+    if (Array.isArray(jobs) && jobs.length) {
+      BASE = jobs; remote = true;
+      $stat.textContent = BASE.length;
+      refreshCities(); setSource(); render();
+    }
+  } catch { setSource(); }
+}
 
-$q.addEventListener("input", render);
+let t;
+$q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 280); });
 $city.addEventListener("change", render);
 addEventListener("scroll", () => $sticky.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+boot();
 </script>
 </body>
 </html>
