@@ -21,6 +21,8 @@ Tracked per file relative to the original `job-feed-starter.zip`.
 - `.gitignore` - ignores `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, venvs, `.netlify/`, `*.zip`.
 - `docs/index.html` + `docs/jobs.json` - mobile-first static feed (city filter + search),
   served via GitHub Pages. Mirrors `feed.py` logic in the browser (same counts).
+- `render.yaml` + `requirements.txt` - one-click Render blueprint to host the real
+  `/jobs` Python API (`python server.py`, stdlib only, no deps).
 
 ## Removed (never committed / reverted)
 - A Netlify Python-function attempt (`netlify/functions/jobs.py`, `netlify.toml`, `public/`)

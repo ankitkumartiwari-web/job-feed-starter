@@ -5,6 +5,6 @@
 - **dedupe** keyed on raw values, so "Pune"/"pune" and "Data Analyst"/"DATA ANALYST" were not deduped. Key is lowercased.
 - Added `search(jobs, city, role_contains, fresher_only)` returning results newest-first by `posted_on`.
 - Added `server.py`: dependency-free `GET /jobs?city=Pune&q=analyst`; runs locally with `python server.py`.
-- Live page: `docs/index.html` on GitHub Pages reproduces the fresher feed with city filter + search in the browser. The Python API itself is still local only (`python server.py`).
+- `render.yaml` + `server.py` are ready for a one-click Render deploy of the real `/jobs` API; I could not deploy from here (no Render account key), so it runs locally with `python server.py`. Static feed is live on GitHub Pages (`docs/`).
 - Tests pass (`pytest -q`); no test files were edited.
 - Discarded: one Netlify Python-function attempt (its bundler found no functions).
