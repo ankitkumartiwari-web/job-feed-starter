@@ -19,6 +19,8 @@ Tracked per file relative to the original `job-feed-starter.zip`.
 - `NOTES.md` - <=10-line summary of what broke/changed/was discarded.
 - `CHANGES.md` - this per-file record.
 - `.gitignore` - ignores `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, venvs, `.netlify/`, `*.zip`.
+- `docs/index.html` + `docs/jobs.json` - mobile-first static feed (city filter + search),
+  served via GitHub Pages. Mirrors `feed.py` logic in the browser (same counts).
 
 ## Removed (never committed / reverted)
 - A Netlify Python-function attempt (`netlify/functions/jobs.py`, `netlify.toml`, `public/`)
@@ -31,4 +33,5 @@ Tracked per file relative to the original `job-feed-starter.zip`.
 ## Verification
 - `python -m pytest -q` -> `3 passed`.
 - Local `GET /jobs?city=Pune&q=analyst` returned the expected single record.
-- Hosted API: not completed (see Removed / NOTES).
+- Static page logic matches Python: 173 fresher roles, 1 Pune+analyst.
+- Hosted Python API: not completed (see Removed / NOTES); static page is live on GitHub Pages.
