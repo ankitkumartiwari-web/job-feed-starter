@@ -12,20 +12,18 @@ Tracked per file relative to the original `job-feed-starter.zip`.
 
 ### `server.py`
 - Stdlib-only HTTP server for `GET /jobs?city=Pune&q=analyst`; delegates to `search`.
-- Now binds `0.0.0.0` and reads `PORT` env so it works in containers/hosts.
+- Binds `0.0.0.0` and reads `PORT` env so it can also run on any host if deployed.
 
 ## Added
 
 - `NOTES.md` - <=10-line summary of what broke/changed/was discarded.
 - `CHANGES.md` - this per-file record.
-- `.gitignore` - ignores `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, venvs, `*.zip`.
-- `Dockerfile` - `python:3.12-slim`, runs `server.py` on `$PORT`.
-- `Procfile` - `web: python server.py` (Render/Railway/Heroku-style hosts).
+- `.gitignore` - ignores `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, venvs, `.netlify/`, `*.zip`.
 
-## Removed (never committed)
+## Removed (never committed / reverted)
 - A Netlify Python-function attempt (`netlify/functions/jobs.py`, `netlify.toml`, `public/`)
-  was tried and reverted: Netlify's bundler found no functions because it does not run
-  Python; the deployed site returned 404 for `/jobs`.
+  was tried and reverted: Netlify does not run Python, so `/jobs` returned 404.
+- Unneeded Docker/Procfile scaffolding was added then removed to keep the repo minimal.
 
 ## Unchanged
 - `tests/test_feed.py` (not edited, per instructions), `data/jobs.json`, `README.md`, `ISSUE.md`, `jobfeed/__init__.py`.
