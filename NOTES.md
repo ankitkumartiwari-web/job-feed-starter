@@ -1,9 +1,9 @@
 # Notes
 
-- Track: Frontend — one mobile-first page on GitHub Pages.
-- Bug: `min_years()` read the last number, so "0-2 yrs" → 2 and freshers vanished; now takes the lowest number.
-- Bug: `normalize_city()` matched city aliases case-sensitively ("Bangalore"/"PUNE" missed); now lowercases first.
-- Bug: `dedupe()` keyed on raw text, so "Pune"/"pune" and "Data Analyst"/"DATA ANALYST" weren't merged; now lowercased.
-- Page: `docs/index.html` — city filter + search, runs the same cleaning in JS (173 fresher roles; Pune + "analyst" → 1).
-- Tests: `pytest -q` → 3 passed; `tests/test_feed.py` untouched.
-- Threw away: a Python `/jobs` API plus Render/Netlify/Docker attempts (not part of the frontend track).
+- Fixed 3 failing tests in `jobfeed/feed.py`; function names unchanged; `pytest -q` → 3 passed.
+- `min_years()` now takes the lowest number ("0-2 yrs" → 0); `normalize_city()` lowercases before alias lookup; `dedupe()` lowercases company/title/city.
+- Backend: added `search(jobs, city=None, role_contains=None, fresher_only=True)`; `server.py` serves `GET /jobs?city=Pune&q=analyst`; `render.yaml` deploys it on Render.
+- Frontend: `docs/index.html` — mobile-first feed with city filter + search, deployed on GitHub Pages.
+- Page logic mirrors `feed.py` (173 fresher roles; Pune + "analyst" → 1).
+- Threw away: a Netlify Python-function attempt (Netlify can't run Python) and Docker/Procfile scaffolding.
+- Could not do: create the Render service from here (no Render account key) — it's a one-click blueprint deploy.
