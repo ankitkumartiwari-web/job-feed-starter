@@ -6,4 +6,4 @@
 - Frontend: `docs/index.html` — mobile-first feed with city filter + search, deployed on GitHub Pages.
 - Page logic mirrors `feed.py` (173 fresher roles; Pune + "analyst" → 1).
 - Threw away: a Netlify Python-function attempt (Netlify can't run Python) and Docker/Procfile scaffolding.
-- Could not do: create the Render service from here (no Render account key) — it's a one-click blueprint deploy.
+- Live backend on Render: `https://job-feed-api-s0a3.onrender.com/jobs?city=Pune&q=analyst` (free tier cold-starts ~30–50s).
