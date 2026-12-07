@@ -3,22 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#4f46e5" />
+<meta name="theme-color" content="#ffffff" />
 <meta name="description" content="Fresher job feed — 0–1 year roles, fresher posts and internships, newest first." />
 <title>Fresher Feed — first jobs, newest first</title>
 <style>
   :root {
-    --brand-1: #6366f1;
-    --brand-2: #8b5cf6;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e7ebf3;
+    --ink: #111827;
+    --muted: #6b7280;
+    --faint: #9ca3af;
+    --line: #e5e7eb;
     --card: #ffffff;
-    --bg: #f5f7fb;
-    --ok: #059669;
-    --radius: 18px;
-    --shadow-sm: 0 1px 2px rgba(15,23,42,.06);
-    --shadow-md: 0 10px 30px rgba(15,23,42,.08);
+    --bg: #ffffff;
+    --radius: 10px;
+    --focus: rgba(17,24,39,.14);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
@@ -27,87 +24,81 @@
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-  .hero {
-    position: relative;
-    padding: calc(28px + env(safe-area-inset-top)) 20px 30px; color: #fff;
-    background:
-      radial-gradient(120% 120% at 0% 0%, #7c3aed 0%, transparent 55%),
-      radial-gradient(120% 120% at 100% 0%, #4f46e5 0%, transparent 50%),
-      linear-gradient(160deg, var(--brand-1), var(--brand-2));
-    overflow: hidden;
-  }
-  .hero::after { content:""; position:absolute; inset:auto -40px -60px auto; width:220px; height:220px; background: radial-gradient(circle at center, rgba(255,255,255,.28), transparent 68%); filter: blur(6px); pointer-events:none; }
-  .brand { display:inline-flex; align-items:center; gap:9px; font-weight:700; letter-spacing:.2px; font-size:.95rem; background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:7px 12px 7px 9px; border-radius:999px; backdrop-filter: blur(6px); }
-  .brand .mark { width:24px; height:24px; border-radius:8px; background: rgba(255,255,255,.9); display:grid; place-items:center; }
-  .brand .mark svg { color: var(--brand-1); }
-  .hero h1 { margin:16px 0 6px; font-size: clamp(1.55rem, 6.2vw, 2rem); line-height:1.12; letter-spacing:-.02em; max-width:18ch; }
-  .hero p { margin:0 0 16px; color: rgba(255,255,255,.82); font-size:.92rem; line-height:1.45; max-width:34ch; }
-  .statrow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  .stat { display:inline-flex; align-items:baseline; gap:7px; font-size:.85rem; color: rgba(255,255,255,.9); }
-  .stat b { font-size:1.25rem; font-weight:800; letter-spacing:-.02em; }
-  .src { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:600; padding:5px 10px; border-radius:999px; background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22); color:#fff; }
-  .src .dot { width:7px; height:7px; border-radius:50%; background:#a3a3a3; }
-  .src.live .dot { background:#34d399; box-shadow:0 0 0 3px rgba(52,211,153,.25); }
 
-  .sticky { position:sticky; top:0; z-index:20; margin-top:-18px; padding:12px 14px; background: linear-gradient(to bottom, rgba(245,247,251,.96), rgba(245,247,251,.9)); backdrop-filter: saturate(180%) blur(12px); border-bottom:1px solid transparent; }
+  .hero {
+    padding: calc(26px + env(safe-area-inset-top)) 20px 26px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+  .brand .mark { width:22px; height:22px; border:1px solid var(--line); border-radius:6px; display:grid; place-items:center; color: var(--ink); }
+  .hero h1 { margin:14px 0 6px; font-size: clamp(1.4rem, 5.6vw, 1.75rem); line-height:1.15; letter-spacing:-.02em; font-weight:650; }
+  .hero p { margin:0 0 16px; color: var(--muted); font-size:.92rem; line-height:1.5; max-width:46ch; }
+  .statrow { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .stat { display:inline-flex; align-items:baseline; gap:6px; font-size:.86rem; color: var(--muted); }
+  .stat b { font-size:1.15rem; font-weight:650; color: var(--ink); letter-spacing:-.01em; }
+  .src { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:500; padding:4px 9px; border:1px solid var(--line); border-radius:999px; background:#f9fafb; color: var(--muted); }
+  .src .dot { width:6px; height:6px; border-radius:50%; background:#d1d5db; }
+  .src.live .dot { background:#16a34a; }
+
+  .sticky { position:sticky; top:0; z-index:20; padding:12px 14px; background:rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom:1px solid transparent; }
   .sticky.scrolled { border-bottom-color: var(--line); }
   .controls { display:grid; gap:10px; max-width:680px; margin:0 auto; }
-  .search { display:flex; align-items:center; gap:10px; background: var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow: var(--shadow-sm); transition: border-color .15s, box-shadow .15s; }
-  .search:focus-within { border-color:#c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
-  .search svg { color: var(--muted); flex:0 0 auto; }
-  .search input { border:0; outline:0; background:transparent; width:100%; font-size:1rem; color: var(--ink); }
-  .search input::placeholder { color:#94a3b8; }
+  .search { display:flex; align-items:center; gap:10px; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:11px 13px; transition: border-color .15s, box-shadow .15s; }
+  .search:focus-within { border-color:#9ca3af; box-shadow: 0 0 0 3px var(--focus); }
+  .search svg { color: var(--faint); flex:0 0 auto; }
+  .search input { border:0; outline:0; background:transparent; width:100%; font-size:.98rem; color: var(--ink); }
+  .search input::placeholder { color: var(--faint); }
   .field { position:relative; }
-  .field select { width:100%; font-size:1rem; color: var(--ink); padding:12px 40px; border:1px solid var(--line); border-radius:14px; background: var(--card); box-shadow: var(--shadow-sm); appearance:none; transition: border-color .15s, box-shadow .15s; }
-  .field select:focus { outline:0; border-color:#c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.12); }
-  .field .pin, .field .caret { position:absolute; top:50%; transform: translateY(-50%); color: var(--muted); pointer-events:none; }
+  .field select { width:100%; font-size:.98rem; color: var(--ink); padding:11px 38px; border:1px solid var(--line); border-radius: var(--radius); background: var(--card); appearance:none; transition: border-color .15s, box-shadow .15s; }
+  .field select:focus { outline:0; border-color:#9ca3af; box-shadow: 0 0 0 3px var(--focus); }
+  .field .pin, .field .caret { position:absolute; top:50%; transform: translateY(-50%); color: var(--faint); pointer-events:none; }
   .field .pin { left:13px; } .field .caret { right:13px; }
 
-  main { max-width:680px; margin:0 auto; padding:6px 14px 34px; }
-  .meta { display:flex; align-items:center; justify-content:space-between; color: var(--muted); font-size:.82rem; padding:10px 4px 12px; }
-  .meta .pill { background:#eef2ff; color:#4338ca; font-weight:600; padding:3px 10px; border-radius:999px; font-size:.74rem; }
-  .list { display:grid; gap:12px; }
+  main { max-width:680px; margin:0 auto; padding:4px 14px 34px; }
+  .meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color: var(--muted); font-size:.8rem; padding:14px 2px 12px; }
+  .meta .pill { background:#f3f4f6; color:#374151; font-weight:500; padding:3px 9px; border-radius:999px; font-size:.74rem; border:1px solid var(--line); }
+  .list { display:grid; gap:10px; }
 
-  .card { display:flex; gap:13px; align-items:flex-start; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:15px; text-decoration:none; color:inherit; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease; animation: rise .28s ease both; }
-  .card:hover { border-color:#d7ddf0; box-shadow: var(--shadow-md); transform: translateY(-1px); }
-  .card:active { transform: scale(.994); }
-  @keyframes rise { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
+  .card { display:flex; gap:13px; align-items:flex-start; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:14px; text-decoration:none; color:inherit; transition: border-color .15s, background .15s; animation: rise .25s ease both; }
+  .card:hover { border-color:#d1d5db; background:#fafafa; }
+  .card:focus-visible { outline:0; border-color:#9ca3af; box-shadow: 0 0 0 3px var(--focus); }
+  @keyframes rise { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform:none; } }
 
-  .avatar { flex:0 0 auto; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:1.05rem; letter-spacing:.5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .avatar { flex:0 0 auto; width:42px; height:42px; border-radius:8px; display:grid; place-items:center; background:#f3f4f6; color:#374151; font-weight:600; font-size:.95rem; border:1px solid var(--line); }
   .body { flex:1 1 auto; min-width:0; }
-  .card h2 { margin:0 0 3px; font-size:1.02rem; font-weight:700; letter-spacing:-.01em; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .co { color: var(--muted); font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .chip { font-size:.72rem; font-weight:600; padding:4px 9px; border-radius:999px; background:#eef2ff; color:#4338ca; white-space:nowrap; }
-  .chip.loc { background:#ecfdf5; color: var(--ok); }
-  .date { flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; color: var(--muted); font-size:.72rem; padding-top:2px; }
-  .date .go { width:26px; height:26px; border-radius:9px; display:grid; place-items:center; background:#f1f5f9; color:#64748b; transition: background .15s, color .15s; }
-  .card:hover .date .go { background:#eef2ff; color:#4f46e5; }
+  .card h2 { margin:0 0 3px; font-size:1rem; font-weight:600; letter-spacing:-.01em; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .co { color: var(--muted); font-size:.87rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .chip { font-size:.74rem; font-weight:500; padding:3px 8px; border-radius:6px; background:#f3f4f6; color:#374151; border:1px solid var(--line); white-space:nowrap; }
+  .date { flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:8px; color: var(--faint); font-size:.74rem; padding-top:2px; }
+  .date .go { width:24px; height:24px; border-radius:6px; display:grid; place-items:center; background:#f3f4f6; color:#6b7280; transition: background .15s, color .15s; }
+  .card:hover .date .go { background:#e5e7eb; color:#111827; }
 
-  .empty { text-align:center; padding:46px 16px; color: var(--muted); background: var(--card); border:1px dashed var(--line); border-radius: var(--radius); }
-  .empty .icon { color:#c7d2fe; margin-bottom:10px; }
-  .empty b { color: var(--ink); }
+  .empty { text-align:center; padding:44px 16px; color: var(--muted); background: var(--card); border:1px dashed var(--line); border-radius: var(--radius); font-size:.92rem; }
+  .empty .icon { color:#d1d5db; margin-bottom:10px; }
+  .empty b { color: var(--ink); font-weight:600; }
 
-  .skeleton { display:flex; gap:13px; padding:15px; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); }
-  .sk { background: linear-gradient(100deg, #eef2f7 30%, #e3e9f3 50%, #eef2f7 70%); background-size:220% 100%; animation: shimmer 1.2s infinite; border-radius:8px; }
+  .skeleton { display:flex; gap:13px; padding:14px; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); }
+  .sk { background: linear-gradient(100deg, #f3f4f6 30%, #e5e7eb 50%, #f3f4f6 70%); background-size:220% 100%; animation: shimmer 1.2s infinite; border-radius:6px; }
   @keyframes shimmer { from { background-position: 120% 0; } to { background-position:-120% 0; } }
-  .sk.av { width:46px; height:46px; border-radius:13px; flex:0 0 auto; }
-  .sk.l1 { height:12px; width:62%; margin-bottom:9px; } .sk.l2 { height:10px; width:40%; margin-bottom:11px; } .sk.l3 { height:16px; width:78%; border-radius:999px; }
+  .sk.av { width:42px; height:42px; border-radius:8px; flex:0 0 auto; }
+  .sk.l1 { height:12px; width:62%; margin-bottom:9px; } .sk.l2 { height:10px; width:40%; margin-bottom:11px; } .sk.l3 { height:16px; width:78%; border-radius:6px; }
 
-  footer { text-align:center; color:#94a3b8; font-size:.76rem; padding:8px 16px calc(28px + env(safe-area-inset-bottom)); }
+  footer { text-align:center; color: var(--faint); font-size:.76rem; padding:18px 16px calc(28px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); margin-top:20px; }
 
-  @media (min-width:560px){ .list{gap:14px;} .card{padding:17px 18px;} .avatar{width:50px;height:50px;font-size:1.15rem;} }
+  @media (min-width:560px){ .card{padding:16px 18px;} .avatar{width:46px;height:46px;} }
   @media (prefers-reduced-motion: reduce){ .card, .sk { animation:none; } }
 </style>
 </head>
 <body>
   <header class="hero">
     <div class="brand">
-      <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+      <span class="mark"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
       Fresher Feed
     </div>
     <h1>Find your first role.</h1>
-    <p>Fresh posts, internships and 0–1 year roles — cleaned and sorted newest first.</p>
+    <p>Fresh posts, internships and 0–1 year roles, cleaned and sorted newest first.</p>
     <div class="statrow">
       <div class="stat"><b id="stat">—</b> fresher roles available</div>
       <span class="src" id="src"><span class="dot"></span><span id="srcTxt">connecting…</span></span>
@@ -117,13 +108,13 @@
   <div class="sticky" id="sticky">
     <div class="controls">
       <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="q" type="search" placeholder="Search role, e.g. analyst" autocomplete="off" aria-label="Search roles" />
       </label>
       <div class="field">
-        <svg class="pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg class="pin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <select id="city" aria-label="Filter by city"><option value="">All cities</option></select>
-        <svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        <svg class="caret" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </div>
     </div>
   </div>
@@ -188,7 +179,7 @@ let reqId = 0;
 const fmt = d => { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch { return d; } };
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 const initials = s => (s || "?").trim().split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
-function avatarColor(s) { let h = 0; for (const c of (s || "")) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg, hsl(${h} 72% 52%), hsl(${(h+40)%360} 72% 46%))`; }
+const avatarColor = () => "#f3f4f6";
 
 function setSource() {
   $src.classList.toggle("live", remote);
@@ -216,7 +207,7 @@ function metaFor(n, city, q) {
 function paint(rows, city, q) {
   metaFor(rows.length, city, q);
   if (!rows.length) {
-    $list.innerHTML = `<div class="empty"><div class="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div>No matches. Try <b>another city</b> or a shorter search.</div></div>`;
+    $list.innerHTML = `<div class="empty"><div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div>No matches. Try <b>another city</b> or a shorter search.</div></div>`;
     return;
   }
   $list.innerHTML = rows.map((j, i) => `
@@ -225,9 +216,9 @@ function paint(rows, city, q) {
       <div class="body">
         <h2>${esc(j.title)}</h2>
         <div class="co">${esc(j.company)}</div>
-        <div class="chips"><span class="chip loc">${esc(j.city)}</span><span class="chip">${esc(j.experience)}</span></div>
+        <div class="chips"><span class="chip">${esc(j.city)}</span><span class="chip">${esc(j.experience)}</span></div>
       </div>
-      <div class="date"><span>${fmt(j.posted_on)}</span><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
+      <div class="date"><span>${fmt(j.posted_on)}</span><span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
     </a>`).join("");
 }
 
