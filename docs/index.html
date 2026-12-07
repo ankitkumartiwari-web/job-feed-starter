@@ -68,7 +68,8 @@
   .meta .pill { background:#eef2ff; color:#4338ca; font-weight:600; padding:3px 10px; border-radius:999px; font-size:.74rem; }
   .list { display:grid; gap:12px; }
 
-  .card { display:flex; gap:13px; align-items:flex-start; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:15px; text-decoration:none; color:inherit; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease; animation: rise .28s ease both; }
+  .card { display:flex; gap:13px; align-items:flex-start; background: var(--card); border:1px solid var(--line); border-radius: var(--radius); padding:15px; text-decoration:none; color:inherit; cursor:pointer; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease; animation: rise .28s ease both; }
+  .card:focus-visible { outline:0; border-color:#c7d2fe; box-shadow: 0 0 0 4px rgba(99,102,241,.2); }
   .card:hover { border-color:#d7ddf0; box-shadow: var(--shadow-md); transform: translateY(-1px); }
   .card:active { transform: scale(.994); }
   @keyframes rise { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
@@ -93,6 +94,27 @@
   @keyframes shimmer { from { background-position: 120% 0; } to { background-position:-120% 0; } }
   .sk.av { width:46px; height:46px; border-radius:13px; flex:0 0 auto; }
   .sk.l1 { height:12px; width:62%; margin-bottom:9px; } .sk.l2 { height:10px; width:40%; margin-bottom:11px; } .sk.l3 { height:16px; width:78%; border-radius:999px; }
+
+  .modal { position:fixed; inset:0; z-index:60; display:grid; place-items:end center; }
+  .modal[hidden] { display:none; }
+  .modal .backdrop { position:absolute; inset:0; background:rgba(15,23,42,.5); backdrop-filter:blur(2px); animation: fade .2s ease; }
+  .sheet { position:relative; width:100%; max-width:520px; background:var(--card); border-radius:22px 22px 0 0; padding:22px 20px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(15,23,42,.25); animation: sheetup .26s cubic-bezier(.2,.8,.2,1); }
+  @keyframes fade { from{opacity:0} to{opacity:1} }
+  @keyframes sheetup { from{ transform:translateY(22px); opacity:.6 } to{ transform:none; opacity:1 } }
+  .sheet .mhead { display:flex; gap:14px; align-items:flex-start; padding-right:34px; }
+  .sheet h3 { margin:0 0 3px; font-size:1.18rem; letter-spacing:-.01em; }
+  .sheet .co { font-size:.9rem; }
+  .sheet .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+  .kv { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .kv span { display:block; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:3px; }
+  .kv b { font-size:.9rem; }
+  .note { font-size:.8rem; color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:10px 12px; border-radius:12px; margin-bottom:14px; }
+  .actions { display:flex; gap:10px; }
+  .btn { flex:1; text-align:center; text-decoration:none; font-weight:600; font-size:.95rem; padding:12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  .btn.primary { background:linear-gradient(160deg,var(--brand-1),var(--brand-2)); color:#fff; border:0; }
+  .mclose { position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:var(--card); display:grid; place-items:center; color:var(--muted); cursor:pointer; font-size:1rem; }
+  @media (min-width:560px){ .modal{ place-items:center; padding:20px; } .sheet{ border-radius:22px; max-width:480px; padding:24px; } }
+  @media (prefers-reduced-motion: reduce){ .modal .backdrop, .sheet { animation:none; } }
 
   footer { text-align:center; color:#94a3b8; font-size:.76rem; padding:8px 16px calc(28px + env(safe-area-inset-bottom)); }
 
@@ -139,6 +161,31 @@
 
   <footer>Frontend on GitHub Pages · backend on Render · 325 fictional posts</footer>
 
+  <div class="modal" id="modal" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="mclose" id="mClose" aria-label="Close details">&#10005;</button>
+      <div class="mhead">
+        <div class="avatar" id="mAvatar"></div>
+        <div style="min-width:0">
+          <h3 id="mTitle"></h3>
+          <div class="co" id="mCompany"></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="kv"><span>City</span><b id="mCity"></b></div>
+        <div class="kv"><span>Experience</span><b id="mExp"></b></div>
+        <div class="kv"><span>Posted</span><b id="mDate"></b></div>
+        <div class="kv"><span>Job ID</span><b id="mId"></b></div>
+      </div>
+      <div class="note">Sample listing from the task dataset — the external URL is a placeholder, so it has no live page.</div>
+      <div class="actions">
+        <button class="btn" data-close>Close</button>
+        <a class="btn primary" id="mOpen" target="_blank" rel="noopener">Open listing</a>
+      </div>
+    </div>
+  </div>
+
 <script>
 // Backend (Render). Frontend calls this; falls back to bundled data if unreachable.
 const API = "https://job-feed-api-s0a3.onrender.com";
@@ -184,6 +231,7 @@ const $srcTxt = document.getElementById("srcTxt");
 let BASE = [];        // fresher jobs we can filter locally
 let remote = false;   // true once the Render API answers
 let reqId = 0;
+let ROWS = [];        // currently painted rows (for the detail sheet)
 
 const fmt = d => { try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch { return d; } };
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -214,21 +262,22 @@ function metaFor(n, city, q) {
 }
 
 function paint(rows, city, q) {
+  ROWS = rows;
   metaFor(rows.length, city, q);
   if (!rows.length) {
     $list.innerHTML = `<div class="empty"><div class="icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div>No matches. Try <b>another city</b> or a shorter search.</div></div>`;
     return;
   }
   $list.innerHTML = rows.map((j, i) => `
-    <a class="card" href="${esc(j.url)}" target="_blank" rel="noopener" style="animation-delay:${Math.min(i*22,240)}ms">
+    <article class="card" role="button" tabindex="0" data-i="${i}" style="animation-delay:${Math.min(i*22,240)}ms">
       <div class="avatar" style="background:${avatarColor(j.company)}">${esc(initials(j.company))}</div>
       <div class="body">
         <h2>${esc(j.title)}</h2>
         <div class="co">${esc(j.company)}</div>
         <div class="chips"><span class="chip loc">${esc(j.city)}</span><span class="chip">${esc(j.experience)}</span></div>
       </div>
-      <div class="date"><span>${fmt(j.posted_on)}</span><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div>
-    </a>`).join("");
+      <div class="date"><span>${fmt(j.posted_on)}</span><span class="go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></div>
+    </article>`).join("");
 }
 
 // Query path: if backend is live, ask it; otherwise filter BUNDLED data locally.
@@ -286,6 +335,33 @@ let t;
 $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 280); });
 $city.addEventListener("change", render);
 addEventListener("scroll", () => $sticky.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+// Detail sheet
+const $modal = document.getElementById("modal");
+function openJob(j) {
+  if (!j) return;
+  document.getElementById("mAvatar").textContent = initials(j.company);
+  document.getElementById("mAvatar").style.background = avatarColor(j.company);
+  document.getElementById("mTitle").textContent = j.title;
+  document.getElementById("mCompany").textContent = j.company;
+  document.getElementById("mCity").textContent = j.city;
+  document.getElementById("mExp").textContent = j.experience;
+  document.getElementById("mDate").textContent = fmt(j.posted_on);
+  document.getElementById("mId").textContent = j.id;
+  document.getElementById("mOpen").href = j.url;
+  $modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeModal() { $modal.hidden = true; document.body.style.overflow = ""; }
+$list.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openJob(ROWS[+c.dataset.i]); });
+$list.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const c = e.target.closest(".card"); if (!c) return;
+  e.preventDefault(); openJob(ROWS[+c.dataset.i]);
+});
+$modal.addEventListener("click", e => { if (e.target.hasAttribute("data-close")) closeModal(); });
+document.getElementById("mClose").addEventListener("click", closeModal);
+addEventListener("keydown", e => { if (e.key === "Escape" && !$modal.hidden) closeModal(); });
 
 boot();
 </script>
